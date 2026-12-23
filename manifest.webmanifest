@@ -4,7 +4,7 @@
   "lang": "bn",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#dfe6e2",
-  "theme_color": "#12332c",
+  "background_color": "#f4f7f6",
+  "theme_color": "#f4f7f6",
   "icons": [{ "src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }]
 }

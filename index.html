@@ -3,55 +3,245 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#12332c">
+<meta name="theme-color" content="#f4f7f6">
 <title>S Scanner</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-at="home">
 
-<header>
-  <h1>S Scanner</h1>
-  <p>সব কাজ আপনার device এই হয়, ফাইল কোথাও upload হয় না।</p>
-</header>
+<!-- সব icon এক জায়গায়; <use href="#i-…"> দিয়ে ব্যবহার হয় -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-scan" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5" fill="currentColor" opacity=".3"/><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8m8 0h2.5A1.5 1.5 0 0 1 20 5.5V8m0 8v2.5a1.5 1.5 0 0 1-1.5 1.5H16m-8 0H5.5A1.5 1.5 0 0 1 4 18.5V16M2.5 12h19" class="s"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="3" fill="currentColor"/><circle cx="8" cy="9.2" r="1.7" fill="#fff"/><path d="m5 17 4.3-4.8 2.7 2.7 3.2-4.1L19 17z" fill="#fff"/></symbol>
+  <symbol id="i-import" viewBox="0 0 24 24"><path d="M2.5 6.5a2.2 2.2 0 0 1 2.2-2.2h4.5l2 2.3h8.1a2.2 2.2 0 0 1 2.2 2.2v8.7a2.2 2.2 0 0 1-2.2 2.2H4.7a2.2 2.2 0 0 1-2.2-2.2z" fill="currentColor"/><path d="M12 9.8v6m-2.5-2.5 2.5 2.5 2.5-2.5" class="s w"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3" fill="currentColor"/><circle cx="8" cy="10.2" r="2" fill="#fff"/><path d="M4.7 16c.3-2.1 1.6-2.9 3.3-2.9s3 .8 3.3 2.9z" fill="#fff"/><path d="M14.2 9.8h4.3m-4.3 4.2h2.8" class="s w"/></symbol>
+  <symbol id="i-merge" viewBox="0 0 24 24"><path d="M4 8v11a2.5 2.5 0 0 0 2.5 2.5H15" class="s" opacity=".4"/><path d="M9.2 2.5h6.3L20.5 7.5v8.3a2.2 2.2 0 0 1-2.2 2.2H9.2A2.2 2.2 0 0 1 7 15.8V4.7a2.2 2.2 0 0 1 2.2-2.2z" fill="currentColor"/><path d="M13.7 8v5.6M10.9 10.8h5.6" class="s w"/></symbol>
+  <symbol id="i-jpg" viewBox="0 0 24 24"><path d="M6.2 2.5h8.3L20 8v11.3a2.2 2.2 0 0 1-2.2 2.2H6.2A2.2 2.2 0 0 1 4 19.3V4.7a2.2 2.2 0 0 1 2.2-2.2z" fill="currentColor"/><circle cx="9" cy="10.5" r="1.4" fill="#fff"/><path d="m6.5 17.5 3.4-3.9 2.2 2.2 2.3-3 3.1 4.7z" fill="#fff"/></symbol>
+
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 10.5 12 3l8.5 7.5V19a2 2 0 0 1-2 2h-4v-5.5h-5V21h-4a2 2 0 0 1-2-2z" fill="currentColor"/></symbol>
+  <symbol id="i-files" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3" fill="currentColor"/><path d="M8 9h8m-8 4.5h5" class="s w"/></symbol>
+  <symbol id="i-tools" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="1.8" fill="currentColor"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="1.8" fill="currentColor"/><rect x="13" y="13" width="7.5" height="7.5" rx="1.8" fill="currentColor"/><rect x="13.6" y="4" width="6.5" height="6.5" rx="1.5" fill="currentColor" transform="rotate(45 16.850 7.250)"/></symbol>
+  <symbol id="i-me" viewBox="0 0 24 24"><circle cx="12" cy="7.8" r="4.5" fill="currentColor"/><path d="M3.5 20.5c.4-4.5 3.6-7 8.5-7s8.1 2.5 8.5 7z" fill="currentColor"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M8.7 5 9.9 3.3h4.2L15.3 5h3.9a2.3 2.3 0 0 1 2.3 2.3v10.2a2.3 2.3 0 0 1-2.3 2.3H4.8a2.3 2.3 0 0 1-2.3-2.3V7.3A2.3 2.3 0 0 1 4.8 5z" fill="currentColor"/><circle cx="12" cy="12.3" r="3.7" fill="none" stroke="var(--hole, #fff)" stroke-width="2"/></symbol>
+
+  <symbol id="i-search" viewBox="0 0 24 24"><path d="m20 20-4.2-4.2M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0z" class="s"/></symbol>
+  <symbol id="i-sort" viewBox="0 0 24 24"><path d="M4 6h9M4 12h7m-7 6h5m9-12v12m0 0-3-3m3 3 3-3" class="s"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h6v6H4zm10 0h6v6h-6zM4 14h6v6H4zm10 0h6v6h-6z" class="s"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01" class="s"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" class="s"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H4m0 0 6-6m-6 6 6 6" class="s"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" class="s"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" class="s"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" class="s"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14" class="s"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9.5 7V4.5h5V7M6 7l.9 12a1.5 1.5 0 0 0 1.5 1.4h7.2a1.5 1.5 0 0 0 1.5-1.4L18 7m-8 4v5.5m4-5.5v5.5" class="s"/></symbol>
+  <symbol id="i-turn" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3L20 9.3m0-5.3v5.3h-5.3" class="s"/></symbol>
+  <symbol id="i-crop" viewBox="0 0 24 24"><path d="M7 2.5V17h14.5M2.5 7H17v14.5" class="s"/></symbol>
+  <symbol id="i-pages" viewBox="0 0 24 24"><path d="M4 4.5h10.5v15H4zM18 6.5v11" class="s"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zm8.5-12.5 4 4" class="s"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5 13.5h6L10 21l9-11h-6z" class="s"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="11" rx="2.5" fill="currentColor"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10" class="s"/><path d="M12 14v3" class="s w"/></symbol>
+  <symbol id="i-disk" viewBox="0 0 24 24"><path d="M4 5.5C4 4.1 7.6 3 12 3s8 1.1 8 2.5v13c0 1.4-3.6 2.5-8 2.5s-8-1.1-8-2.5z" fill="currentColor"/><path d="M4.5 9.8C6 10.9 8.8 11.5 12 11.5s6-.6 7.5-1.7m-15 5c1.5 1.1 4.3 1.7 7.5 1.7s6-.6 7.5-1.7" class="s w"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="currentColor"/><path d="M9.5 9.6a2.6 2.6 0 1 1 3.7 2.4c-.8.4-1.2.9-1.2 1.8m0 3v.01" class="s w"/></symbol>
+</svg>
+
+<nav id="nav" aria-label="Menu">
+  <div class="brand"><img src="icon.png" alt=""> S Scanner</div>
+  <a href="#home"><svg><use href="#i-home"/></svg>Home</a>
+  <a href="#files"><svg><use href="#i-files"/></svg>Files</a>
+  <a href="#tools"><svg><use href="#i-tools"/></svg>Tools</a>
+  <a href="#me"><svg><use href="#i-me"/></svg>Me</a>
+  <p class="note"><svg><use href="#i-lock"/></svg>সব কাজ আপনার device এই হয়, ফাইল কোথাও upload হয় না।</p>
+</nav>
 
 <main>
-  <section id="drop">
-    <div class="pick">
-      <label class="btn main">PDF বা ছবি দিন
-        <input id="files" type="file" accept="application/pdf,image/*" multiple>
-      </label>
-      <label class="btn camera">Camera
-        <input id="camera" type="file" accept="image/*" capture="environment">
-      </label>
+  <!-- ========== Home ========== -->
+  <section data-page="home">
+    <div class="top">
+      <img class="logo" src="icon.png" alt="S Scanner">
+      <a class="search" href="#files/find"><svg><use href="#i-search"/></svg>Scan খুঁজুন</a>
     </div>
-    <p class="hint">দিলেই page নিজে থেকে crop, সোজা ও পরিষ্কার হবে।<span class="desk"> ফাইল টেনে এনেও ছাড়তে পারেন।</span></p>
+
+    <div class="drop desk">
+      <svg><use href="#i-scan"/></svg>
+      <div>
+        <h2>PDF বা ছবি এখানে টেনে আনুন</h2>
+        <p>দিলেই page নিজে থেকে crop, সোজা ও পরিষ্কার হবে।</p>
+      </div>
+      <button class="btn main" data-pick="files">ফাইল বাছুন</button>
+    </div>
+
+    <div class="tiles">
+      <a href="#camera/scan" style="--c:var(--green)"><i><svg><use href="#i-scan"/></svg></i>Smart Scan</a>
+      <button data-pick="images" style="--c:var(--blue)"><i><svg><use href="#i-image"/></svg></i>Import Images</button>
+      <button data-pick="files" style="--c:var(--blue)"><i><svg><use href="#i-import"/></svg></i>Import Files</button>
+      <a href="#camera/id" style="--c:var(--green)"><i><svg><use href="#i-card"/></svg></i>ID Card</a>
+      <a href="#files/merge" style="--c:var(--coral)"><i><svg><use href="#i-merge"/></svg></i>PDF Merge</a>
+      <button data-pick="pdf" style="--c:var(--coral)"><i><svg><use href="#i-jpg"/></svg></i>PDF থেকে ছবি</button>
+    </div>
+
+    <div class="sheet">
+      <div class="head"><h1>Recents</h1><a class="more" href="#files">সব দেখুন <svg><use href="#i-right"/></svg></a></div>
+      <ul class="docs" id="recent"></ul>
+      <div class="empty">
+        <svg><use href="#i-files"/></svg>
+        <b>এখনো কোনো scan নেই</b>
+        <p class="touch">সবুজ camera বাটনে চাপ দিয়ে কাগজের ছবি তুলুন, অথবা Import Files থেকে PDF আনুন।</p>
+        <p class="desk">উপরের ঘরে PDF বা ছবি টেনে আনুন। Scan গুলো এখানে জমা থাকবে।</p>
+      </div>
+    </div>
   </section>
 
-  <p id="status" role="status" hidden></p>
-  <ol id="pages"></ol>
+  <!-- ========== Files ========== -->
+  <section data-page="files" hidden>
+    <div class="top">
+      <label class="search"><svg><use href="#i-search"/></svg><input id="find" type="search" placeholder="Scan খুঁজুন" aria-label="Scan খুঁজুন"></label>
+    </div>
+    <div class="cards">
+      <button data-pick="files" style="--c:var(--blue)"><svg><use href="#i-import"/></svg>Import Files</button>
+      <button data-pick="images" style="--c:var(--green)"><svg><use href="#i-image"/></svg>Import Images</button>
+      <a href="#files/merge" style="--c:var(--coral)"><svg><use href="#i-merge"/></svg>PDF Merge</a>
+    </div>
+    <div class="sheet">
+      <div class="head">
+        <h1>সব scan <small id="total"></small></h1>
+        <button class="ico" id="sort"><svg><use href="#i-sort"/></svg></button>
+        <button class="ico" id="layout"><svg><use href="#i-grid"/></svg></button>
+      </div>
+      <p class="tip" id="merge-tip" hidden>যে scan গুলো এক PDF করবেন, সেগুলোর ডান পাশের ঘরে পর পর চাপ দিন। যে ক্রমে বাছবেন, সেই ক্রমেই বসবে।</p>
+      <ul class="docs" id="all"></ul>
+      <div class="empty">
+        <svg><use href="#i-files"/></svg>
+        <b id="none"></b>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== Tools ========== -->
+  <section data-page="tools" hidden>
+    <h1 class="title">Tools</h1>
+    <h2 class="group">Scan</h2>
+    <div class="jobs">
+      <a href="#camera/scan" style="--c:var(--green)"><i><svg><use href="#i-scan"/></svg></i><span><b>Smart Scan</b>Camera দিয়ে কাগজ scan। নিজে থেকে কোনা ধরে, সোজা ও পরিষ্কার করে।</span></a>
+      <a href="#camera/id" style="--c:var(--green)"><i><svg><use href="#i-card"/></svg></i><span><b>ID Card</b>কার্ডের সামনে ও পেছনের দিক একটি A4 page এ আসল মাপে।</span></a>
+      <button data-pick="images" style="--c:var(--blue)"><i><svg><use href="#i-image"/></svg></i><span><b>Import Images</b>আগে তোলা ছবি থেকে পরিষ্কার scan।</span></button>
+      <button data-pick="files" style="--c:var(--blue)"><i><svg><use href="#i-import"/></svg></i><span><b>Import Files</b>Scan করা PDF বা ছবি এনে পরিষ্কার করুন।</span></button>
+    </div>
+    <h2 class="group">PDF</h2>
+    <div class="jobs">
+      <a href="#files/merge" style="--c:var(--coral)"><i><svg><use href="#i-merge"/></svg></i><span><b>PDF Merge</b>জমা থাকা কয়েকটি scan জুড়ে একটি PDF।</span></a>
+      <button data-pick="pdf" style="--c:var(--coral)"><i><svg><use href="#i-jpg"/></svg></i><span><b>PDF থেকে ছবি</b>PDF এর প্রতিটি page আলাদা JPG হিসেবে download।</span></button>
+    </div>
+  </section>
+
+  <!-- ========== Me ========== -->
+  <section data-page="me" hidden>
+    <h1 class="title">Me</h1>
+    <div class="panel">
+      <h2><svg style="--c:var(--green)"><use href="#i-disk"/></svg>জমা scan</h2>
+      <dl><div><dt>Scan</dt><dd id="n-docs"></dd></div><div><dt>Page</dt><dd id="n-pages"></dd></div><div><dt>জায়গা</dt><dd id="n-size"></dd></div></dl>
+      <button class="btn bad" id="wipe">সব scan মুছুন</button>
+    </div>
+    <div class="panel">
+      <h2><svg style="--c:var(--blue)"><use href="#i-lock"/></svg>আপনার ফাইল কোথায় থাকে</h2>
+      <p>সব scan শুধু এই device এর এই browser এ জমা থাকে, internet এ যায় না।</p>
+      <p>Browser এর data মুছলে scan গুলোও মুছে যাবে, তাই দরকারি scan PDF হিসেবে download করে রাখুন। এই browser অন্য কেউ ব্যবহার করলে তিনিও scan গুলো দেখতে পাবেন।</p>
+    </div>
+    <div class="panel">
+      <h2><svg style="--c:var(--coral)"><use href="#i-help"/></svg>কীভাবে ব্যবহার করবেন</h2>
+      <ol>
+        <li>Smart Scan চেপে কাগজের ছবি তুলুন, অথবা Import Files দিয়ে PDF বা ছবি আনুন।</li>
+        <li>কোনা ভুল কাটলে page এর নিচের “কোনা” চেপে হাতে ঠিক করুন।</li>
+        <li>“PDF Download” চাপুন। Scan টি Files এ জমা থাকবে।</li>
+      </ol>
+      <p>ফোনে app এর মতো রাখতে browser এর menu থেকে “Add to Home screen” চাপুন। একবার খোলার পর internet ছাড়াও চলে।</p>
+    </div>
+  </section>
+
+  <!-- ========== একটি scan ========== -->
+  <section data-page="doc" hidden>
+    <div class="top">
+      <a class="ico" href="#files" aria-label="Files এ ফিরুন"><svg><use href="#i-back"/></svg></a>
+      <label class="name"><input id="name" aria-label="Scan এর নাম" autocomplete="off" spellcheck="false"><svg><use href="#i-pen"/></svg></label>
+      <button class="ico bad" id="del-doc" aria-label="এই scan মুছুন"><svg><use href="#i-trash"/></svg></button>
+    </div>
+    <p class="meta" id="meta"></p>
+    <ol id="pages"></ol>
+    <div class="add">
+      <b>আরও page যোগ করুন</b>
+      <a class="btn" id="add-shot"><svg><use href="#i-camera"/></svg>Camera</a>
+      <button class="btn" data-pick="files"><svg><use href="#i-plus"/></svg>PDF বা ছবি</button>
+    </div>
+    <div class="bar">
+      <button id="save-jpg" class="btn">ছবি (JPG)</button>
+      <button id="save" class="btn main"><svg><use href="#i-down"/></svg><span></span></button>
+    </div>
+  </section>
 </main>
 
-<footer id="bar" hidden>
-  <button id="clear" class="btn">সব মুছুন</button>
-  <button id="save" class="btn main">PDF Download</button>
-</footer>
-
-<template id="card">
-  <li>
-    <button class="shot" aria-label="বড় করে দেখুন"><img alt=""></button>
-    <div class="tools">
-      <span class="no"></span>
-      <button class="crop">কোনা ঠিক</button>
-      <button class="turn">ঘোরান</button>
-      <button class="del">বাদ দিন</button>
+<!-- ========== Camera ========== -->
+<section data-page="camera" class="cam" hidden>
+  <div class="cam-top">
+    <button class="ico" id="cam-x" aria-label="Camera বন্ধ করুন"><svg><use href="#i-x"/></svg></button>
+    <b id="cam-say" role="status"></b>
+    <button class="ico" id="torch" aria-label="Flash" aria-pressed="false"><svg><use href="#i-bolt"/></svg></button>
+  </div>
+  <div class="view">
+    <div class="frame" id="finder">
+      <video playsinline muted></video>
+      <svg viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><polygon></polygon></svg>
+      <div class="guide"></div>
+      <div class="switch" id="many"><button aria-pressed="true">Single</button><button aria-pressed="false">Batch</button></div>
     </div>
+    <div id="cam-off" hidden>
+      <svg><use href="#i-camera"/></svg>
+      <p></p>
+      <button class="btn main touch" data-pick="capture">ফোনের camera খুলুন</button>
+      <button class="btn" data-pick="images">ছবি বাছুন</button>
+    </div>
+  </div>
+  <div class="modes"><button data-kind="scan">Scan</button><button data-kind="id">ID Card</button></div>
+  <div class="shoot">
+    <button id="done" hidden><img alt=""><span></span>শেষ</button>
+    <button id="shutter" aria-label="ছবি তুলুন"></button>
+    <button data-pick="images"><svg><use href="#i-image"/></svg>Import Images</button>
+  </div>
+</section>
+
+<a id="fab" class="touch" href="#camera/scan" aria-label="Camera দিয়ে scan"><svg><use href="#i-camera"/></svg></a>
+
+<div id="chosen" hidden>
+  <button class="ico" id="unpick" aria-label="বাছাই বাতিল"><svg><use href="#i-x"/></svg></button>
+  <b></b>
+  <button class="btn bad" id="del-many">মুছুন</button>
+  <button class="btn main" id="merge">PDF Merge</button>
+</div>
+
+<div id="status" role="status" hidden><span></span><button class="ico" aria-label="বন্ধ করুন"><svg><use href="#i-x"/></svg></button></div>
+
+<input id="in-files" type="file" accept="application/pdf,image/*" multiple hidden>
+<input id="in-images" type="file" accept="image/*" multiple hidden>
+<input id="in-capture" type="file" accept="image/*" capture="environment" hidden>
+<input id="in-pdf" type="file" accept="application/pdf" hidden>
+
+<template id="row">
+  <li>
+    <a><img alt=""><span><b></b><small><time></time><svg><use href="#i-pages"/></svg><span class="n"></span></small></span></a>
+    <button class="tick" role="checkbox" aria-checked="false"></button>
   </li>
 </template>
 
-<dialog id="view">
+<template id="card">
+  <li>
+    <button class="shot" aria-label="বড় করে দেখুন"><img alt=""><span class="no"></span></button>
+    <div class="tools"></div>
+  </li>
+</template>
+
+<dialog id="view" class="full">
   <div class="stage"><img alt=""></div>
   <div class="row">
     <button id="flip" class="btn">আগের ছবি দেখুন</button>
@@ -59,7 +249,7 @@
   </div>
 </dialog>
 
-<dialog id="crop">
+<dialog id="crop" class="full">
   <div class="stage">
     <div class="frame">
       <img alt="মূল ছবি">
@@ -74,10 +264,19 @@
   </div>
 </dialog>
 
+<dialog id="ask">
+  <form method="dialog">
+    <p></p>
+    <div class="row"><button class="btn" value="">না</button><button class="btn main bad" value="yes">হ্যাঁ, মুছুন</button></div>
+  </form>
+</dialog>
+
 <script src="lib/pdf.min.js" defer></script>
 <script src="lib/pdf.worker.min.js" defer></script>
 <script src="scan.js" defer></script>
 <script src="pdf.js" defer></script>
+<script src="store.js" defer></script>
 <script src="app.js" defer></script>
+<script src="camera.js" defer></script>
 </body>
 </html>
