@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12332c">
+<title>S Scanner</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>S Scanner</h1>
+  <p>সব কাজ আপনার device এই হয়, ফাইল কোথাও upload হয় না।</p>
+</header>
+
+<main>
+  <section id="drop">
+    <div class="pick">
+      <label class="btn main">PDF বা ছবি দিন
+        <input id="files" type="file" accept="application/pdf,image/*" multiple>
+      </label>
+      <label class="btn camera">Camera
+        <input id="camera" type="file" accept="image/*" capture="environment">
+      </label>
+    </div>
+    <p class="hint">দিলেই page নিজে থেকে crop, সোজা ও পরিষ্কার হবে।<span class="desk"> ফাইল টেনে এনেও ছাড়তে পারেন।</span></p>
+  </section>
+
+  <p id="status" role="status" hidden></p>
+  <ol id="pages"></ol>
+</main>
+
+<footer id="bar" hidden>
+  <button id="clear" class="btn">সব মুছুন</button>
+  <button id="save" class="btn main">PDF Download</button>
+</footer>
+
+<template id="card">
+  <li>
+    <button class="shot" aria-label="বড় করে দেখুন"><img alt=""></button>
+    <div class="tools">
+      <span class="no"></span>
+      <button class="crop">কোনা ঠিক</button>
+      <button class="turn">ঘোরান</button>
+      <button class="del">বাদ দিন</button>
+    </div>
+  </li>
+</template>
+
+<dialog id="view">
+  <div class="stage"><img alt=""></div>
+  <div class="row">
+    <button id="flip" class="btn">আগের ছবি দেখুন</button>
+    <button class="btn main close">বন্ধ করুন</button>
+  </div>
+</dialog>
+
+<dialog id="crop">
+  <div class="stage">
+    <div class="frame">
+      <img alt="মূল ছবি">
+      <svg viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><polygon></polygon></svg>
+      <i></i><i></i><i></i><i></i>
+    </div>
+  </div>
+  <div class="row">
+    <button class="btn close">বাতিল</button>
+    <button id="whole" class="btn">পুরো page</button>
+    <button id="apply" class="btn main">ঠিক আছে</button>
+  </div>
+</dialog>
+
+<script src="lib/pdf.min.js" defer></script>
+<script src="lib/pdf.worker.min.js" defer></script>
+<script src="scan.js" defer></script>
+<script src="pdf.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>

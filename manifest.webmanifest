@@ -1,0 +1,10 @@
+{
+  "name": "S Scanner",
+  "short_name": "S Scanner",
+  "lang": "bn",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#dfe6e2",
+  "theme_color": "#12332c",
+  "icons": [{ "src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }]
+}
